@@ -1,0 +1,13 @@
+{
+  "name": "delete-guard",
+  "description": "delete-guard: deletions wait on a list beside the chat for your yes, while Claude keeps working",
+  "owner": {
+    "name": "Taha"
+  },
+  "plugins": [
+    {
+      "name": "delete-guard",
+      "source": "./"
+    }
+  ]
+}

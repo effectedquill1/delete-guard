@@ -1,0 +1,46 @@
+{
+  "name": "delete-guard",
+  "version": "0.2.2",
+  "description": "Puts deletions on a list beside the chat for you to approve, so Claude keeps working; risky ones are flagged",
+  "author": {
+    "name": "Taha"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Guard deletions",
+      "description": "Ask before a Bash command deletes files or folders.",
+      "default": true
+    },
+    "allowPaths": {
+      "type": "string",
+      "title": "Delete without asking under",
+      "description": "Comma-separated globs (** any depth, * within a folder, ~ for home). A delete whose every target is under one runs without asking.",
+      "default": "/tmp/**"
+    },
+    "whenAsking": {
+      "type": "string",
+      "title": "When a delete needs your yes",
+      "description": "list: it waits on a list beside the chat and Claude carries on. dialog: Claude Code stops and asks Allow or Deny there and then.",
+      "options": [
+        "list",
+        "dialog"
+      ],
+      "default": "list"
+    },
+    "guardMcp": {
+      "type": "boolean",
+      "title": "Also guard MCP tools that delete",
+      "description": "Ask before MCP tools whose names say delete, remove, trash, purge, destroy, drop, erase or wipe.",
+      "default": false
+    },
+    "prismantis": {
+      "type": "boolean",
+      "title": "Draw with prismantis",
+      "description": "When prismantis is installed, draw the list as theme-coloured cards in its style, like the rest of the screen. Off, or without prismantis, keeps the plain rows.",
+      "default": true
+    }
+  }
+}
